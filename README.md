@@ -9,6 +9,12 @@
 
 I'm Aster, a high school student who builds desktop apps and tools for AI coding agents. I'm also building [SRA](https://www.studentresearchalliance.in/), the Student Research Alliance. Outside of that I explore Linux and NLP, and I'm learning cybersecurity as a hobby.
 
+### MemStack is live
+
+[MemStack](https://github.com/notsoravii/MemStack) gives AI agents one memory to share, and one search across your docs, code and the web. It works with Claude Code, Codex, Gemini CLI, Cursor and more.
+
+[Get started free](https://memstack.nidonic.online), [watch the 13-second launch film](https://github.com/notsoravii/MemStack/blob/main/memstack-film.mp4), or [see the plugins](https://github.com/MemStack-AI/Memstack-plugins).
+
 ### Things I've built
 
 - **[SuperDock](https://github.com/notsoravii/SuperDock)** puts a small island on your Windows 11 desktop with 109 offline tools, including screenshots, clipboard history and PDF tools. Written in Rust.
@@ -16,7 +22,7 @@ I'm Aster, a high school student who builds desktop apps and tools for AI coding
 
 ### Open source
 
-I fixed a model loading bug in Stanford NLP's [Stanza](https://github.com/stanfordnlp/stanza/pull/1668), and I contribute to the [MemStack plugins](https://github.com/MemStack-AI/Memstack-plugins).
+I fixed a model loading bug in Stanford NLP's [Stanza](https://github.com/stanfordnlp/stanza/pull/1668).
 
 ### My year on GitHub
 
