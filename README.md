@@ -9,11 +9,9 @@
 
 I'm Aster, a high school student who builds desktop apps and tools for AI coding agents. I'm also building [SRA](https://www.studentresearchalliance.in/), the Student Research Alliance. Outside of that I explore Linux and NLP, and I'm learning cybersecurity as a hobby.
 
-### MemStack is live
+### MemStack is coming soon
 
-[MemStack](https://github.com/notsoravii/MemStack) gives AI agents one memory to share, and one search across your docs, code and the web. It works with Claude Code, Codex, Gemini CLI, Cursor and more.
-
-[Get started free](https://memstack.nidonic.online), [watch the 13-second launch film](https://github.com/notsoravii/MemStack/blob/main/memstack-film.mp4), or [see the plugins](https://github.com/MemStack-AI/Memstack-plugins).
+I'm building MemStack: one memory that all your AI agents share, and one search across your docs, code and the web. It will work with Claude Code, Codex, Gemini CLI, Cursor and more.
 
 ### Things I've built
 
