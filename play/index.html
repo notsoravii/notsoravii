@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster's bay</title>
+<meta name="description" content="A pixel San Francisco you can play with. Its windows are a year of GitHub contributions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%23ff8a3c' d='M4 0h1v9H4zM0 4h9v1H0zM1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1zM7 7h1v1H7zM2 2h5v5H2z'/%3E%3Cpath fill='%23ffd15c' d='M3 3h3v3H3z'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Pixelify; src: url(PixelifySans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 16px 0; background: var(--page); color: var(--ink); font: 400 18px/1.4 Pixelify, ui-monospace, monospace; }
+main { width: var(--w, 846px); max-width: 100vw; }
+canvas { display: block; width: 100%; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: pan-y; }
+canvas:focus { outline: none; }
+canvas:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 9px; align-items: center; margin: 16px 0; }
+label { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+input { appearance: none; width: 96px; height: 28px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat; cursor: grab; }
+input::-webkit-slider-thumb { appearance: none; width: 16px; height: 24px; background: var(--sun); border: 4px solid var(--ink); }
+input::-moz-range-thumb { width: 16px; height: 24px; box-sizing: border-box; background: var(--sun); border: 4px solid var(--ink); border-radius: 0; }
+button { font: inherit; padding: 5px 10px 7px; border: 0; color: #fff4dc; background: #b5322b; box-shadow: 0 4px #5a1f22; cursor: pointer; }
+button:hover { background: #c23a26; }
+button:active, button[aria-pressed=true] { translate: 0 4px; box-shadow: none; }
+button[aria-pressed=true] { background: #5a1f22; }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) { body { place-content: start center; } button { padding: 9px 14px 11px; } .controls, main > p { padding: 0 12px; } label { width: 100%; } input { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="hidden">Aster's bay</h1>
+  <canvas width="282" height="212" tabindex="0" role="application" aria-label="A year of GitHub contributions as the windows of a San Francisco street, below the Golden Gate Bridge. Use the arrow keys to move from day to day."></canvas>
+  <div class="hidden" role="status"></div>
+  <div class="controls">
+    <label>Time of day <input id="time" type="range" min="0" max="100"></label>
+    <button id="strum">Strum the bridge</button>
+    <button id="sail">Launch a boat</button>
+    <button id="bell">Ring the bell</button>
+    <button id="sound" aria-pressed="false">Sound</button>
+    <button id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <p>Drag the sun. Throw the letters. Brush the fog away, run along the bridge's ropes, and tap the water, the sky or the road. Each window is one day.</p>
+  <p class="links"><a href="https://github.com/notsoravii/SuperDock">SuperDock</a> <a href="https://github.com/notsoravii/REA-Video">REA-Video</a> <a href="https://github.com/notsoravii">Aster on GitHub</a></p>
+</main>
+<script type="module">
+import * as A from './pixels.mjs';
+
+const { W, SCENE_H: SH, STREET_H: TH, HORIZON, C, Pic } = A, TOWN = SH + 6;
+const $ = s => document.querySelector(s), canvas = $('canvas'), ctx = canvas.getContext('2d'), say = $('[role=status]');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
+
+// ---- state
+const hour = new Date().getHours();
+let goal = hour >= 7 && hour < 17 ? 0 : hour >= 17 && hour < 20 ? .5 : 1, t = goal, clock = 0, reveal = 0;
+let still = matchMedia('(prefers-reduced-motion: reduce)').matches, grab = null, last = null, day = null;
+let town = A.street([]), words = 'Loading the contribution graph';
+const scene = new Pic(W, SH), road = new Pic(W, TH), wind = new Float32Array(W * SH);
+const back = A.backdrop(), glints = [A.glints(0), A.glints(1)], suns = [A.sun(0), A.sun(1)], city = A.city(), bridge = A.bridge(), tower = A.tower(), bluff = A.bluff(), stars = A.stars(), banks = [0, 1, 2].map(A.fogBank), boatPic = A.boat(), tramPic = A.tram();
+const letters = A.letters().map((l, i) => ({ ...l, dx: 0, dy: still ? 0 : -60 - i * 26, vx: 0, vy: 0 }));
+const ropes = A.ropes().map(r => ({ ...r, shake: 0 })), sparks = [], boats = [{ x: 40, y: 92, v: 2.5 }];
+const cars = Array.from({ length: 8 }, (_, i) => ({ x: rnd(A.DECK_FROM, W), v: i % 2 ? rnd(6, 9) : -rnd(6, 9) }));
+const tram = { x: -34, to: null, wait: 0, hop: 0, left: false };
+
+// ---- sound: off until asked for
+let audio = null;
+function tone(freq, length, type = 'triangle', volume = .16, delay = 0) {
+  if (audio?.state !== 'running') return;
+  const at = audio.currentTime + delay, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(volume, at); g.gain.exponentialRampToValueAtTime(.0001, at + length);
+  o.connect(g).connect(audio.destination); o.start(at); o.stop(at + length);
+}
+const SCALE = [0, 2, 4, 7, 9];
+function pluck(rope) { rope.shake = 1; const step = Math.round((80 - (rope.y1 - rope.y0)) / 5.5); tone(196 * 2 ** ((SCALE[((step % 5) + 5) % 5] + 12 * Math.floor(step / 5)) / 12), 1.1); }
+function ring() { tram.hop = 1; for (const d of [0, .16]) { tone(1568, .5, 'square', .04, d); tone(2093, .7, 'triangle', .1, d); } }
+function strum() { [...ropes].sort((a, b) => a.x - b.x).forEach((r, i) => setTimeout(pluck, i * 28, r)); }
+
+// ---- things that happen
+function burst(x, y, colors, up = 0, n = 24) { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = i % 3 ? 14 : 30; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * (up ? .5 : 1) - up, life: rnd(.6, 1.2), c: colors[i % colors.length] }); } }
+function sail(x = rnd(10, 90), y = rnd(86, 98)) { if (boats.length > 6) boats.shift(); boats.push({ x, y, v: rnd(3, 7) }); burst(x, y, [C.glint, C.shine], 22, 12); tone(330, .25, 'sine', .12); }
+function choose(cell, aloud) {
+  day = cell; if (!cell) return;
+  const n = cell.count ? cell.count.toLocaleString('en-US') : 'No', date = new Date(cell.date + 'T00:00:00Z');
+  const line = f => `${n} contribution${cell.count === 1 ? '' : 's'} on ${date.toLocaleDateString('en-GB', { timeZone: 'UTC', ...f }).replace(',', '')}`;
+  cell.words = line({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); if (aloud) say.textContent = line({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+function call(x) { tram.to = clamp(x - 17, -4, W - 30); tram.wait = 4; }
+
+// ---- pointer
+const spot = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * canvas.height / r.height]; };
+const cellAt = (x, y) => town.cells.find(c => x >= c.x - .5 && x < c.x + 4.5 && y - TOWN >= c.y - .5 && y - TOWN < c.y + 4.5);
+const onTram = (x, y) => x >= tram.x && x < tram.x + 34 && y - TOWN >= 74 && y - TOWN < 95;
+function target(x, y) {
+  if (y >= SH) return null;
+  if (Math.hypot(x - A.SUN_X, y - A.sunY(t)) < 11) return 'sun';
+  return letters.find(l => x >= l.x + l.dx && x < l.x + l.dx + l.pic.w && y >= l.y + l.dy && y < l.y + l.dy + l.pic.h);
+}
+canvas.addEventListener('touchstart', e => { if (target(...spot(e.touches[0]))) e.preventDefault(); }, { passive: false }); // dragging must not scroll the page
+canvas.addEventListener('pointerdown', e => {
+  const [x, y] = last = spot(e), hit = target(x, y), cell = cellAt(x, y);
+  if (hit) { grab = hit; canvas.setPointerCapture(e.pointerId); }
+  else if (y >= TOWN) { if (onTram(x, y)) ring(); else { call(x); if (cell) { choose(cell, true); burstRoad(cell); } } }
+  else if (y >= SH) return;
+  else if (x > A.DECK_FROM && Math.abs(y - A.deckAt(x)) < 4) { cars.push({ x, v: cars.length % 2 ? 22 : -22 }); if (cars.length > 24) cars.shift(); tone(392, .16, 'square', .05); tone(494, .16, 'square', .05); }
+  else if (y > HORIZON + 4 && bluff.d[Math.floor(y) * W + Math.floor(x)] === 0) sail(x, clamp(y, 84, 103));
+  else { burst(x, y, [C.sun, C.sunHi, C.shine]); tone(rnd(500, 900), .5, 'sine', .08); }
+});
+canvas.addEventListener('pointermove', e => {
+  const [x, y] = spot(e), [px, py] = last ?? [x, y]; last = [x, y];
+  if (grab === 'sun') { goal = t = clamp((y - 20) / 44, 0, 1); syncTime(); return; }
+  if (grab) { grab.dx += x - px; grab.dy += y - py; grab.vx = clamp((x - px) * 30, -400, 400); grab.vy = clamp((y - py) * 30, -400, 400); return; }
+  if (y < SH) {
+    for (const r of ropes) if ((r.x - px) * (r.x - x) <= 0 && px !== x && y > r.y0 && y < r.y1) pluck(r);
+    for (const l of letters) if (target(x, y) === l && target(px, py) !== l) l.vy = -70;
+    for (let j = Math.max(0, Math.floor(y - 12)); j < Math.min(SH, y + 12); j++) for (let i = Math.max(0, Math.floor(x - 20)); i < Math.min(W, x + 20); i++) { const q = ((i - x) / 20) ** 2 + ((j - y) / 12) ** 2; if (q < 1) wind[j * W + i] = Math.max(wind[j * W + i], 1.5 * (1 - q)); }
+  }
+  const cell = cellAt(x, y); if (cell !== day) choose(cell);
+  canvas.style.cursor = target(x, y) ? 'grab' : cell || y > TOWN + 60 || y < SH ? 'pointer' : 'default';
+});
+for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => { grab = null; });
+canvas.addEventListener('pointerleave', () => { if (!grab) { last = null; choose(null); } });
+function burstRoad(cell) { flash = { cell, life: .5 }; tone(440 + 110 * cell.level, .4); }
+let flash = null;
+
+// ---- keyboard and buttons
+canvas.addEventListener('keydown', e => {
+  const step = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[e.key], end = { Home: 0, End: town.cells.length - 1 }[e.key]; if (step == null && end == null || !town.cells.length) return;
+  e.preventDefault(); const at = town.cells.indexOf(day), cell = town.cells[end ?? (at < 0 ? town.cells.length - 1 : clamp(at + step, 0, town.cells.length - 1))]; choose(cell, true); call(cell.x);
+});
+const time = $('#time'), syncTime = () => { time.value = goal * 100; time.setAttribute('aria-valuetext', goal < .25 ? 'Day' : goal < .75 ? 'Dusk' : 'Night'); };
+time.addEventListener('input', () => { goal = time.value / 100; syncTime(); }); syncTime();
+$('#strum').onclick = strum; $('#sail').onclick = () => sail(); $('#bell').onclick = ring;
+$('#sound').onclick = async e => { const b = e.currentTarget, on = audio?.state !== 'running'; audio ??= new AudioContext(); await (on ? audio.resume() : audio.suspend()); b.setAttribute('aria-pressed', on); if (on) ring(); };
+const showPause = () => $('#pause').setAttribute('aria-pressed', still); $('#pause').onclick = () => { still = !still; showPause(); }; showPause();
+
+// ---- drawing
+const colors = new Uint32Array(256), root = document.documentElement.style; let shown = -1;
+function recolor() {
+  if (t === shown) return; shown = t; const p = A.palette(t), css = n => `rgb(${p[C[n]]})`;
+  p.forEach(([r, g, b], i) => { colors[i] = i ? 0xff000000 | b << 16 | g << 8 | r : 0; }); root.setProperty('--page', css('page')); root.setProperty('--ink', css('label')); root.setProperty('--sun', css('sun'));
+}
+const images = [[scene, 0], [road, TOWN]].map(([pic, y]) => { const image = ctx.createImageData(W, pic.h); return { pic, y, image, out: new Uint32Array(image.data.buffer) }; });
+function fog(i) {
+  const bank = banks[i], off = Math.floor(clock * A.fogSpeed[i]) % W;
+  for (let y = 56; y < SH; y++) for (let x = 0; x < W; x++) { const v = bank[y * W + (x + off) % W]; if (v > 0) { const c = A.fogTone(v - wind[y * W + x], x, y); if (c) scene.d[y * W + x] = c; } }
+}
+function draw() {
+  recolor(); const beat = Math.floor(clock / .8) % 2;
+  scene.d.set(back.d); stars.forEach(([x, y, k], i) => { if (t > .3 + k * .12 && (k || Math.sin(clock * 2 + i) > -.5)) scene.px(x, y, C.star); });
+  scene.put(glints[beat], 0, 0); scene.put(suns[beat], A.SUN_X - 10, A.sunY(t) - 10); scene.put(city, 0, 0); fog(0);
+  for (const l of letters) if (l !== grab) scene.put(l.pic, l.x + Math.round(l.dx), l.y + Math.round(l.dy));
+  for (const r of ropes) { const sway = Math.sin(performance.now() / 22) * r.shake * 2.4; for (let y = r.y0; y < r.y1; y++) scene.px(r.x + Math.round(sway * Math.sin(Math.PI * (y - r.y0) / (r.y1 - r.y0))), y, r.shake > .15 ? C.bridgeHi : C.rope); }
+  scene.put(bridge, 0, 0);
+  for (const c of cars) { const near = c.x > 190; scene.rect(Math.round(c.x), A.deckAt(c.x) - (near ? 2 : 1), near ? 3 : 2, near ? 2 : 1, c.v > 0 ? C.head : C.tail); }
+  for (const b of boats) scene.put(boatPic, Math.round(b.x) - 6, Math.round(b.y - 12 + Math.sin(clock * 1.6 + b.y) * .8));
+  fog(1); scene.put(tower, 0, 0); scene.put(bluff, 0, 0); fog(2);
+  if (grab?.pic) scene.put(grab.pic, grab.x + Math.round(grab.dx), grab.y + Math.round(grab.dy));
+  for (const s of sparks) scene.px(Math.round(s.x), Math.round(s.y), s.c);
+  A.corner(scene, SH);
+
+  road.d.set(town.walls.d); for (let y = A.TOP; y < A.TOP + 35; y++) for (let x = 0; x < Math.min(W, reveal); x++) { const c = town.lit.d[y * W + x]; if (c) road.d[y * W + x] = c; }
+  A.sign(road, day?.words ?? words);
+  if (flash) road.rect(flash.cell.x - 1, flash.cell.y - 1, 6, 6, C.shine);
+  if (day) { road.rect(day.x - 1, day.y - 1, 6, 1, C.shine); road.rect(day.x - 1, day.y + 4, 6, 1, C.shine); road.rect(day.x - 1, day.y - 1, 1, 6, C.shine); road.rect(day.x + 4, day.y - 1, 1, 6, C.shine); }
+  const top = 76 - Math.round(Math.abs(Math.sin(tram.hop * Math.PI * 2)) * 4 * tram.hop);
+  for (let j = 0; j < tramPic.h; j++) for (let i = 0; i < tramPic.w; i++) { const c = tramPic.d[j * tramPic.w + (tram.left ? tramPic.w - 1 - i : i)]; if (c) road.px(Math.round(tram.x) + i, top + j, c); }
+  for (const { pic, y, image, out } of images) { for (let i = 0; i < out.length; i++) out[i] = colors[pic.d[i]]; ctx.putImageData(image, 0, y); }
+}
+function move(dt) {
+  if (!still) { clock += dt; for (const c of cars) { c.x += c.v * dt; if (c.x > W) c.x = A.DECK_FROM; if (c.x < A.DECK_FROM) c.x = W; } }
+  t = Math.abs(goal - t) < .004 ? goal : t + (goal - t) * Math.min(1, dt * 6); reveal = still ? W : reveal + dt * 160;
+  for (const l of letters) if (l !== grab) { l.vx += (-150 * l.dx - 9 * l.vx) * dt; l.vy += (-150 * l.dy - 9 * l.vy) * dt; l.dx += l.vx * dt; l.dy += l.vy * dt; }
+  for (const r of ropes) r.shake = Math.max(0, r.shake - dt * 1.3);
+  for (let i = sparks.length; i--;) { const s = sparks[i]; s.vy += 26 * dt; s.x += s.vx * dt; s.y += s.vy * dt; if ((s.life -= dt) < 0) sparks.splice(i, 1); }
+  for (const b of boats) if (!still && (b.x += b.v * dt) > W + 8) b.x = -8;
+  const calm = Math.exp(-dt * .7); for (let i = 56 * W; i < wind.length; i++) wind[i] *= calm;
+  if (tram.to != null) { const gap = tram.to - tram.x, go = clamp(gap * 3, -90, 90) * dt; if (Math.abs(gap) > .6) { tram.left = gap < 0; tram.x += go; } else if ((tram.wait -= dt) < 0) { tram.to = null; tram.left = false; } }
+  else if (!still && (tram.x += 14 * dt) > W + 4) tram.x = -36;
+  tram.hop = Math.max(0, tram.hop - dt * 1.6); if (flash && (flash.life -= dt) < 0) flash = null;
+}
+let before = 0;
+(function loop(now) { requestAnimationFrame(loop); if (now - before < 30) return; const dt = Math.min(.05, (now - before) / 1000); before = now; move(dt); draw(); })(0);
+
+function fit() { // whole screen pixels for each art pixel, unless that wastes much of a small screen
+  const d = devicePixelRatio || 1, room = innerWidth < 700 ? innerWidth - 8 : Math.min(innerWidth - 40, Math.max(innerHeight - 200, 640) * W / canvas.height), exact = room * d / W, whole = Math.floor(exact);
+  root.setProperty('--w', `${W * (whole / exact > .85 ? whole : exact) / d}px`);
+}
+addEventListener('resize', fit); fit();
+
+// ---- the graph: first the copy published with this page, then the newer one the update job saves, if it can be reached
+for (const url of ['../assets/contributions.json', 'https://raw.githubusercontent.com/notsoravii/notsoravii/main/assets/contributions.json']) try {
+  const r = await fetch(url); if (!r.ok) continue;
+  const weeks = await r.json(), first = !town.cells.length; town = A.street(weeks); if (first) reveal = 0; day = null; words = `${A.total(weeks).toLocaleString('en-US')} contributions in the last year`;
+} catch { /* keep what is already on show */ }
+if (!town.cells.length) words = 'The graph did not load. Try again later';
+</script>
+</body>
+</html>
