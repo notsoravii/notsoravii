@@ -15,6 +15,7 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 
 ### Things I've built
 
+- **[rstack](https://github.com/notsoravii/rstack)** is a set of 54 skills for AI coding agents, covering planning, design fixes, debugging, security audits and shipping. It's inspired by gstack and pstack, with its own text and tools.
 - **[SuperDock](https://github.com/notsoravii/SuperDock)** puts a small island on your Windows 11 desktop with 109 offline tools, including screenshots, clipboard history and PDF tools. Written in Rust.
 - **[REA-Video](https://github.com/notsoravii/REA-Video)** is a Claude Code skill that measures a video frame by frame and writes the prompt to rebuild it.
 
