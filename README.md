@@ -21,6 +21,7 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 - **[REA-Video](https://github.com/notsoravii/REA-Video)** is a Claude Code skill that measures a video frame by frame and writes the prompt to rebuild it.
 - **[Claude Code Best Skills](https://github.com/notsoravii/claude-code-best-skills)** is a list of 195 skills for Claude Code, from planning and debugging to design and video. Each one links to its author, with stars and licence.
 - **[Best UI/UX Design](https://github.com/notsoravii/best-ui-ux-design)** is a list of 686 projects for designing and building interfaces: design systems, components, icons, fonts, motion, Figma and mobile UI. Each one credits its author.
+- **[High School Science Simulations](https://github.com/notsoravii/high-school-science-simulations)** is a set of 331 physics, chemistry and maths practicals that run in the browser, for Class 9 to 12, JEE and olympiads. Students read the instruments and work out the results themselves. [Try it here](https://notsoravii.github.io/high-school-science-simulations/).
 
 ### Non-profit
 
