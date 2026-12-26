@@ -22,6 +22,10 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 - **[Claude Code Best Skills](https://github.com/notsoravii/claude-code-best-skills)** is a list of 195 skills for Claude Code, from planning and debugging to design and video. Each one links to its author, with stars and licence.
 - **[Best UI/UX Design](https://github.com/notsoravii/best-ui-ux-design)** is a list of 686 projects for designing and building interfaces: design systems, components, icons, fonts, motion, Figma and mobile UI. Each one credits its author.
 
+### Non-profit
+
+- **[SRA, the Student Research Alliance](https://www.studentresearchalliance.in/)** is a student-led non-profit research community. It connects students around the world with mentors, collaborators, projects and opportunities.
+
 ### Contributing to
 
 - **[Stanza (Stanford NLP)](https://github.com/stanfordnlp/stanza)** <img src="https://img.shields.io/github/stars/stanfordnlp/stanza?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Fixed a crash when loading the English MIMIC lemma model without CharLM ([merged](https://github.com/stanfordnlp/stanza/pull/1668)).
