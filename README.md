@@ -15,7 +15,7 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 
 ### Things I've built
 
-- **[AgentDock](https://github.com/notsoravii/Agent-Dock)** shows how your AI coding agents are set up and lets you change it from one terminal: skills, MCP servers, API providers and credentials. It knows ten agents, including Claude Code, Codex and Cursor, and previews every change first. Written in Rust.
+- **[AgentDock](https://github.com/notsoravii/Agent-Dock)** <img src="https://img.shields.io/github/stars/notsoravii/Agent-Dock?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> shows how your AI coding agents are set up and lets you change it from one terminal: skills, MCP servers, API providers and credentials. It knows ten agents, including Claude Code, Codex and Cursor, and previews every change first. Written in Rust.
 - **[rstack](https://github.com/notsoravii/rstack)** is a set of 54 skills for AI coding agents, covering planning, design fixes, debugging, security audits and shipping. It's inspired by gstack and pstack, with its own text and tools.
 - **[SuperDock](https://github.com/notsoravii/SuperDock)** puts a small island on your Windows 11 desktop with 109 offline tools, including screenshots, clipboard history and PDF tools. Written in Rust.
 - **[REA-Video](https://github.com/notsoravii/REA-Video)** is a Claude Code skill that measures a video frame by frame and writes the prompt to rebuild it.
