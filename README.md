@@ -1,11 +1,8 @@
 <a href="https://notsoravii.github.io/notsoravii/play/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bay-dusk.svg">
-    <img src="assets/bay-day.svg" width="100%" alt="Pixel art of the word Aster above the Golden Gate Bridge, with fog drifting past San Francisco. Opens a version you can play with.">
-  </picture>
+  <img src="assets/golden-gate.png" width="100%" alt="Pixel art of the Golden Gate Bridge on a sunny day, with white clouds, the San Francisco skyline and blue water behind it. Opens a playable pixel art scene.">
 </a>
 
-**[Play with this picture](https://notsoravii.github.io/notsoravii/play/)**: drag the sun, throw the letters, brush the fog away and strum the bridge.
+**[Play with my pixel San Francisco](https://notsoravii.github.io/notsoravii/play/)**: drag the sun, throw the letters, brush the fog away and strum the bridge.
 
 I'm Aster, a high school student who builds desktop apps and tools for AI coding agents. I'm also building [SRA](https://www.studentresearchalliance.in/), the Student Research Alliance. Outside of that I explore Linux and NLP, and I'm learning cybersecurity as a hobby.
 
