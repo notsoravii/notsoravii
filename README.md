@@ -1,5 +1,8 @@
 <a href="https://notsoravii.github.io/notsoravii/play/">
-  <img src="assets/golden-gate.png" width="100%" alt="Pixel art of the Golden Gate Bridge on a sunny day, with white clouds, the San Francisco skyline and blue water behind it. Opens a playable pixel art scene.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/golden-gate.png">
+    <img src="assets/golden-gate.webp" width="100%" alt="Animated pixel art of the Golden Gate Bridge on a sunny day: clouds drift over the San Francisco skyline, cars cross the bridge and the water glints. Opens a playable pixel art scene.">
+  </picture>
 </a>
 
 **[Play with my pixel San Francisco](https://notsoravii.github.io/notsoravii/play/)**: drag the sun, throw the letters, brush the fog away and strum the bridge.
