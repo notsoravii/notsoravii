@@ -1,5 +1,6 @@
-// Every pixel of the scene, with no dependencies. Pictures are arrays of colour numbers; a palette turns them into
-// colours, so day, dusk and night are the same drawing. Used by the page (play/index.html) and by scripts/build.mjs.
+// The contribution street, the drawn bay and the vehicles, with no dependencies. Pictures are arrays of colour numbers;
+// a palette turns them into colours, so day, dusk and night are the same drawing. The page (play/index.html) uses the
+// street, tram and boat, with the picture from bay.mjs above them; scripts/build.mjs draws the SVGs from all of it.
 
 export const W = 282, SCENE_H = 110, STREET_H = 96, HORIZON = 74;
 
@@ -83,8 +84,6 @@ export const deckAt = x => DECK[Math.max(98, Math.min(W - 1, Math.round(x)))];
 export const DECK_FROM = 98;
 
 // ---------------------------------------------------------------- the bay
-
-export const corner = (p, h) => { [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [0, 2], [0, 3]].forEach(([x, y]) => { for (const X of [x, W - 1 - x]) for (const Y of [y, h - 1 - y]) p.px(X, Y, 0); }); return p; };
 
 export function backdrop() {
   const p = new Pic(W, SCENE_H);
@@ -191,7 +190,6 @@ export function letters(name = 'Aster', x = 13, y = 8, m = 5) {
 
 // ---------------------------------------------------------------- vehicles
 
-export function car(front) { const p = new Pic(3, 2); p.rect(0, 0, 2, 2, front ? C.head : C.tail); return p; }
 export function tram() {
   const p = new Pic(34, 18);
   p.rect(6, 0, 20, 2, C.cream); p.rect(2, 2, 29, 2, C.cream); p.rect(1, 3, 31, 1, C.gold);
@@ -220,11 +218,11 @@ export function months(weeks) {
 }
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 /** One house a month, one window a day. Returns the walls, the lit windows and where each day is. */
-export function street(weeks, ground = 0) {
-  const walls = new Pic(W, STREET_H), lit = new Pic(W, STREET_H), cells = [], list = months(weeks), r = random(8);
-  let x = Math.floor((W - list.reduce((n, m) => n + m.weeks.length * 5 + 1, 1)) / 2);
-  walls.rect(0, 74, W, 9, C.walk); walls.rect(0, 83, W, 13, C.street); walls.rect(0, 83, W, 1, ground || C.track);
-  for (let i = 0; i < W; i++) { if (i % 9 < 5) walls.px(i, 88, C.track); walls.px(i, 93, C.track); }
+export function street(weeks, width = W) {
+  const walls = new Pic(width, STREET_H), lit = new Pic(width, STREET_H), cells = [], list = months(weeks), r = random(8);
+  let x = Math.floor((width - list.reduce((n, m) => n + m.weeks.length * 5 + 1, 1)) / 2);
+  walls.rect(0, 74, width, 9, C.walk); walls.rect(0, 83, width, 13, C.street); walls.rect(0, 83, width, 1, C.track);
+  for (let i = 0; i < width; i++) { if (i % 9 < 5) walls.px(i, 88, C.track); walls.px(i, 93, C.track); }
   list.forEach((m, k) => {
     const w = m.weeks.length * 5 + 1, wall = C.h0 + k % 6, mid = x + w / 2, gable = Math.min(9, Math.floor(w / 2) - 1);
     walls.rect(x, TOP - 2, w, 76 - TOP, wall);
@@ -246,5 +244,5 @@ export const total = weeks => weeks.flat().reduce((n, d) => n + d.count, 0);
 /** A line of words and the colour key, above the roofs. */
 export function sign(p, words) {
   text(p, words, 2, 2, C.label);
-  const x = W - 67; text(p, 'Less', x, 2, C.label); for (let i = 0; i < 5; i++) p.rect(x + 18 + i * 6, 2, 5, 5, C.win0 + i); text(p, 'More', x + 50, 2, C.label);
+  const x = p.w - 67; text(p, 'Less', x, 2, C.label); for (let i = 0; i < 5; i++) p.rect(x + 18 + i * 6, 2, 5, 5, C.win0 + i); text(p, 'More', x + 50, 2, C.label);
 }

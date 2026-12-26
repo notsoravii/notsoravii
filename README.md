@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-**[Play with my pixel San Francisco](https://notsoravii.github.io/notsoravii/play/)**: drag the sun, throw the letters, brush the fog away and strum the bridge.
+**[Play with my pixel San Francisco](https://notsoravii.github.io/notsoravii/play/)**: drag the clouds, tap the water, send cars over the road and strum the bridge.
 
 I'm Aster, a high school student who builds desktop apps and tools for AI coding agents. I'm also building [SRA](https://www.studentresearchalliance.in/), the Student Research Alliance. Outside of that I explore Linux and NLP, and I'm learning cybersecurity as a hobby.
 
