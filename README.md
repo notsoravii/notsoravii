@@ -13,6 +13,10 @@ I'm Aster, a high school student who builds desktop apps and tools for AI coding
 
 I'm building MemStack: one memory that all your AI agents share, and one search across your docs, code and the web. It will work with Claude Code, Codex, Gemini CLI, Cursor and more.
 
+### In development
+
+- **Spectra** is a small headless browser for automation and AI agents. It's a single program that doesn't need Chrome, works with Puppeteer and has its own MCP server. Written in Rust, with a feature list inspired by [Obscura](https://github.com/h4ckf0r0day/obscura) and its own code.
+
 ### Things I've built
 
 - **[AgentDock](https://github.com/notsoravii/Agent-Dock)** <img src="https://img.shields.io/github/stars/notsoravii/Agent-Dock?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> shows how your AI coding agents are set up and lets you change it from one terminal: skills, MCP servers, API providers and credentials. It knows ten agents, including Claude Code, Codex and Cursor, and previews every change first. Written in Rust.
@@ -31,7 +35,7 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 
 - **[Stanza (Stanford NLP)](https://github.com/stanfordnlp/stanza)** <img src="https://img.shields.io/github/stars/stanfordnlp/stanza?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Fixed a crash when loading the English MIMIC lemma model without CharLM ([merged](https://github.com/stanfordnlp/stanza/pull/1668)).
 - **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** <img src="https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Desktop app fixes: blank previews in narrow windows, the missing "Waiting for network" notice, titles and icons on past-chat searches, and output size shown as a result count ([PRs in review](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+author%3Anotsoravii)).
-- **[gstack](https://github.com/garrytan/gstack)** <img src="https://img.shields.io/github/stars/garrytan/gstack?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Proxy messages in the browse tool: name every variable to unset, and say where traffic really goes when a proxy is ignored ([PRs in review](https://github.com/garrytan/gstack/pulls?q=is%3Apr+author%3Anotsoravii)).
+- **[gstack](https://github.com/garrytan/gstack)** <img src="https://img.shields.io/github/stars/garrytan/gstack?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Found that the browse tool said it "connects directly" when traffic could still go through the system proxy, and co-authored the fix ([merged](https://github.com/garrytan/gstack/pull/5906)). A second fix, which names every proxy variable to unset, is [in review](https://github.com/garrytan/gstack/pull/5884).
 - **[OpenHands](https://github.com/OpenHands/OpenHands)** <img src="https://img.shields.io/github/stars/OpenHands/OpenHands?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - A row count setting for Table cards, and an agent and model picker that stays on screen on a phone ([PRs in review](https://github.com/OpenHands/OpenHands/pulls?q=is%3Apr+author%3Anotsoravii)).
 
 ### My year on GitHub
