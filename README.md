@@ -15,13 +15,17 @@ I'm building MemStack: one memory that all your AI agents share, and one search 
 
 ### Things I've built
 
+- **[AgentDock](https://github.com/notsoravii/Agent-Dock)** shows how your AI coding agents are set up and lets you change it from one terminal: skills, MCP servers, API providers and credentials. It knows ten agents, including Claude Code, Codex and Cursor, and previews every change first. Written in Rust.
 - **[rstack](https://github.com/notsoravii/rstack)** is a set of 54 skills for AI coding agents, covering planning, design fixes, debugging, security audits and shipping. It's inspired by gstack and pstack, with its own text and tools.
 - **[SuperDock](https://github.com/notsoravii/SuperDock)** puts a small island on your Windows 11 desktop with 109 offline tools, including screenshots, clipboard history and PDF tools. Written in Rust.
 - **[REA-Video](https://github.com/notsoravii/REA-Video)** is a Claude Code skill that measures a video frame by frame and writes the prompt to rebuild it.
 
-### Open source
+### Contributing to
 
-I fixed a model loading bug in Stanford NLP's [Stanza](https://github.com/stanfordnlp/stanza/pull/1668).
+- **[Stanza (Stanford NLP)](https://github.com/stanfordnlp/stanza)** <img src="https://img.shields.io/github/stars/stanfordnlp/stanza?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Fixed a crash when loading the English MIMIC lemma model without CharLM ([merged](https://github.com/stanfordnlp/stanza/pull/1668)).
+- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** <img src="https://img.shields.io/github/stars/NousResearch/hermes-agent?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Desktop app fixes: blank previews in narrow windows, the missing "Waiting for network" notice, titles and icons on past-chat searches, and output size shown as a result count ([PRs in review](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+author%3Anotsoravii)).
+- **[gstack](https://github.com/garrytan/gstack)** <img src="https://img.shields.io/github/stars/garrytan/gstack?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - Proxy messages in the browse tool: name every variable to unset, and say where traffic really goes when a proxy is ignored ([PRs in review](https://github.com/garrytan/gstack/pulls?q=is%3Apr+author%3Anotsoravii)).
+- **[OpenHands](https://github.com/OpenHands/OpenHands)** <img src="https://img.shields.io/github/stars/OpenHands/OpenHands?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> - A row count setting for Table cards, and an agent and model picker that stays on screen on a phone ([PRs in review](https://github.com/OpenHands/OpenHands/pulls?q=is%3Apr+author%3Anotsoravii)).
 
 ### My year on GitHub
 
