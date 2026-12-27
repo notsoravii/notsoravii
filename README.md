@@ -13,10 +13,6 @@ I'm Aster, a high school student who builds desktop apps and tools for AI coding
 
 I'm building MemStack: one memory that all your AI agents share, and one search across your docs, code and the web. It will work with Claude Code, Codex, Gemini CLI, Cursor and more.
 
-### In development
-
-- **Spectra** is a small headless browser for automation and AI agents. It's a single program that doesn't need Chrome, works with Puppeteer and has its own MCP server. Written in Rust, with a feature list inspired by [Obscura](https://github.com/h4ckf0r0day/obscura) and its own code.
-
 ### Things I've built
 
 - **[AgentDock](https://github.com/notsoravii/Agent-Dock)** <img src="https://img.shields.io/github/stars/notsoravii/Agent-Dock?style=flat&label=stars&color=ffd60a" alt="GitHub stars"> shows how your AI coding agents are set up and lets you change it from one terminal: skills, MCP servers, API providers and credentials. It knows ten agents, including Claude Code, Codex and Cursor, and previews every change first. Written in Rust.
