@@ -11,7 +11,7 @@ I'm Aster, a high school student who builds desktop apps and tools for AI coding
 
 ### MemStack is coming soon
 
-I'm building MemStack: one memory that all your AI agents share, and one search across your docs, code and the web. It will work with Claude Code, Codex, Gemini CLI, Cursor and more.
+I'm building MemStack: one memory that all your AI agents share, and one search across your docs, code and the web. It will work with Claude Code, Codex, Gemini CLI, Cursor and more. [See what's coming](https://memstack-coming-soon.vercel.app/).
 
 ### Things I've built
 
